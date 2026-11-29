@@ -6450,10 +6450,6 @@
     }
 
     async function pushWorkoutsToCloud(customPin) {
-      try {
-        const h = getHistory();
-        if (h && h.length > 0) publishWorkoutToCloud(h[0]);
-      } catch(e) {}
       const pin = (customPin || getSyncPin()).trim();
       const localHistory = getHistory();
       const slotSelections = JSON.parse(localStorage.getItem('fbw_slot_selections') || '{}');
