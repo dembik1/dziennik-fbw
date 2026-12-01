@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fbw-photos-v26';
+const CACHE_NAME = 'fbw-photos-v27';
 const ASSETS_TO_CACHE = [
   '/',
   '/manifest.json',

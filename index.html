@@ -192,6 +192,12 @@
           </button>
         </div>
 
+        <!-- PRZYCISK OTWIERAJĄCY CENTRUM ANALIZY TRENERA -->
+        <a href="TRENER_I_ANALIZA_FBW.html" title="Otwórz Centrum Analizy i Raporty Trenera" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-500/50 text-xs font-mono font-extrabold shadow-sm active:scale-95 transition">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span class="text-[10px] sm:text-xs font-bold">ANALIZA</span>
+        </a>
+
         <!-- PRZYCISK SYNCHRONIZACJI CHMURY W NAGŁÓWKU -->
         <button onclick="forceResetSessionCache()" title="Wymuś wczytanie najnowszych ćwiczeń i wyczyść stary cache" class="flex items-center gap-1 px-2 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold shadow-sm active:scale-95 transition">
           <i data-lucide="zap" class="w-3.5 h-3.5"></i>
@@ -365,6 +371,18 @@
 
     <!-- 3. WIDOK HISTORII -->
     <div id="historyView" class="hidden space-y-3 pb-8">
+      <!-- SZYBKI DOSTĘP DO ANALIZY TRENERA -->
+      <a href="TRENER_I_ANALIZA_FBW.html" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-gradient-to-r from-slate-900 via-slate-900 to-amber-950/60 border-2 border-amber-500/50 text-white shadow-md hover:border-amber-400 transition">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 font-heavy text-lg flex items-center justify-center shrink-0">📊</span>
+          <div>
+            <div class="font-heavy text-sm tracking-wider text-amber-400">CENTRUM ANALIZY I RAPORTY TRENERA</div>
+            <div class="text-[11px] font-mono text-slate-300">Komentarze po każdym treningu • Ocena progresu • Plan suplementów</div>
+          </div>
+        </div>
+        <i data-lucide="arrow-right" class="w-5 h-5 text-amber-400 shrink-0"></i>
+      </a>
+
       <div class="flex items-center justify-between pb-2 border-b border-slate-200">
         <h3 class="text-xs font-heavy tracking-widest uppercase text-slate-900 flex items-center gap-2">
           <i data-lucide="database" class="w-4 h-4 text-amber-600"></i> HISTORIA SESJI TRENINGOWYCH
