@@ -4310,17 +4310,23 @@
     async function publishWorkoutToCloud(logEntry) {
       if (!logEntry) return false;
       try {
+        const compactList = (logEntry.summaryList || []).map(item => ({
+          name: item.name || item.category || 'Ćwiczenie',
+          sets: (item.sets || []).map(s => ({
+            w: Number(s.weight) || 0,
+            r: Number(s.reps) || 0,
+            rir: (s.rir !== undefined && s.rir !== null) ? String(s.rir) : ''
+          }))
+        }));
         const payload = {
           type: 'full_workout',
           id: logEntry.id || Date.now(),
           date: logEntry.date || new Date().toISOString(),
           formattedDate: logEntry.formattedDate || new Date().toLocaleString('pl-PL'),
           planType: logEntry.planType || activeTab,
-          planTitle: logEntry.planTitle || (currentProfile === 'filip' ? 'FBW FILIP' : 'FBW IRON'),
           athlete: currentProfile === 'filip' ? 'filip' : 'rafal',
           completedSets: logEntry.completedSets || 0,
-          summaryList: logEntry.summaryList || [],
-          exercises: logEntry.exercises || {}
+          summaryList: compactList
         };
 
         const res = await fetch('https://ntfy.sh/' + NTFY_SYNC_TOPIC, {
